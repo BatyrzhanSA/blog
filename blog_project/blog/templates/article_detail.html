@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <div class="article-detail">
+        <h1>{{ object.title }}</h1>
+        <p>Автор: {{ object.author }} | Дата: {{ object.pub_date }}</p>
+        <div class="body">
+            {{ object.text|linebreaks }}
+        </div>
+
+        {% if user.is_authenticated and user == object.author %}
+            <hr>
+            <a href="{% url 'article_edit' object.pk %}" class="btn">Редактировать</a>
+            <a href="{% url 'article_delete' object.pk %}" class="btn" style="background:red;">Удалить</a>
+        {% endif %}
+    </div>
+{% endblock %}
+
+<div style="margin-top: 20px;">
+    <a href="{% url 'home' %}" class="btn">Назад к списку статей</a>
+</div>

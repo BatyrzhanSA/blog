@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h2>Последние записи</h2>
+    {% for article in object_list %}
+        <div class="article-card">
+            <a class="article-title" href="{{ article.get_absolute_url }}">{{ article.title }}</a>
+            <p>Опубликовано: {{ article.pub_date|date:"d.m.Y" }} | Автор: {{ article.author }}</p>
+            <p>{{ article.text|truncatewords:20 }}</p>
+        </div>
+    {% endfor %}
+{% endblock %}
